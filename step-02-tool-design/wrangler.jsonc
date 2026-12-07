@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-02",
+  "main": "src/index.ts",
+  // Today's date in UTC when this step was created. No nodejs_compat flag:
+  // Node.js compatibility is on by default for dates from 2026-08-04.
+  "compatibility_date": "2026-12-05",
+  "observability": { "enabled": true },
+  // The notes live in KV, not in the Worker's memory: every request may run
+  // in a different isolate, so memory is lost between requests.
+  // Created with: npx wrangler kv namespace create learn-mcp-step-02-notes
+  "kv_namespaces": [{ "binding": "NOTES", "id": "e921c20283eb4bbf83aae1eb5e800aa7" }]
+}
